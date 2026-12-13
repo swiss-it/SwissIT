@@ -152,9 +152,9 @@
                 <p class="section-note">
                     Les contrôles vérifient que les pages et points d’accès répondent depuis votre navigateur.
                     Web3Forms masque son statut HTTP au navigateur ; ce contrôle vérifie seulement que son hôte répond.
-                    Les contrôles continus (liens internes, DNS, certificat TLS et erreurs JavaScript) sont exécutés toutes les 15 minutes par GitHub Actions.
+                    Les contrôles continus (liens internes, DNS, certificat TLS et erreurs JavaScript) sont déclenchés toutes les 15 minutes par un minuteur local, puis exécutés par GitHub Actions.
                     Pour activer les alertes e-mail, ajoutez le secret <code>WEB3FORMS_ACCESS_KEY</code> dans
-                    <a href="https://github.com/remylingenieur1/SwissIT/settings/secrets/actions" target="_blank" rel="noopener">les secrets Actions du dépôt</a>.
+                    <a href="https://github.com/swiss-it/SwissIT/settings/secrets/actions" target="_blank" rel="noopener">les secrets Actions du dépôt</a>.
                 </p>
             </section>
 

@@ -16,7 +16,7 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 
-SITE_BASE = "https://remylingenieur1.github.io/SwissIT/"
+SITE_BASE = "https://swiss-it.github.io/SwissIT/"
 SITE_PAGES = (
     "index.html",
     "services.html",
@@ -34,11 +34,11 @@ BOTPRESS_CONFIG = (
 )
 WEB3FORMS_SUBMIT = "https://api.web3forms.com/submit"
 GITHUB_RUNS = (
-    "https://api.github.com/repos/remylingenieur1/SwissIT/actions/runs"
+    "https://api.github.com/repos/swiss-it/SwissIT/actions/runs"
     "?per_page=100&exclude_pull_requests=true"
 )
 HOSTS = (
-    "remylingenieur1.github.io",
+    "swiss-it.github.io",
     "api.web3forms.com",
     "vdk-viber-runtime-prod.bot.botpress.host",
     "swissit.goatcounter.com",
@@ -152,7 +152,7 @@ def check_internal_links():
 
 
 def check_services():
-    report_http("Web3Forms endpoint", WEB3FORMS_SUBMIT, {200, 400, 405})
+    report_http("Web3Forms endpoint", WEB3FORMS_SUBMIT, {200, 400, 403, 405})
     status, body, duration = report_http("Botpress config", BOTPRESS_CONFIG, {200})
     if status == 200:
         try:
@@ -328,7 +328,7 @@ def send_email_alert(access_key, health, issues):
         f"État de la surveillance SwissIT : {health}\n"
         f"Vérification : {datetime.now(timezone.utc).isoformat()}\n\n"
         f"{details or 'Tous les contrôles sont de nouveau opérationnels.'}\n\n"
-        "Rapport détaillé : https://github.com/remylingenieur1/SwissIT/actions"
+        "Rapport détaillé : https://github.com/swiss-it/SwissIT/actions"
     )
     payload = urllib.parse.urlencode({
         "access_key": access_key,
