@@ -34,6 +34,17 @@ BOTPRESS_CONFIG = (
 )
 WEB3FORMS_HOST = "https://api.web3forms.com/"
 WEB3FORMS_SUBMIT = "https://api.web3forms.com/submit"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DASHBOARD_RUNS_PATH = PROJECT_ROOT / "dashboard-runs.json"
+DASHBOARD_RUN_FIELDS = (
+    "path",
+    "status",
+    "conclusion",
+    "run_started_at",
+    "created_at",
+    "updated_at",
+    "html_url",
+)
 GITHUB_RUNS = (
     "https://api.github.com/repos/swiss-it/SwissIT/actions/runs"
     "?per_page=100&exclude_pull_requests=true"
@@ -202,6 +213,22 @@ def check_tls():
             add_result(f"TLS: {host}", "failed", str(error))
 
 
+def write_dashboard_runs(runs):
+    public_runs = [
+        {field: run.get(field) for field in DASHBOARD_RUN_FIELDS}
+        for run in runs
+        if isinstance(run, dict)
+    ]
+    payload = {
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "workflow_runs": public_runs,
+    }
+    DASHBOARD_RUNS_PATH.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
 def check_github_actions():
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
@@ -223,6 +250,11 @@ def check_github_actions():
     except (OSError, TimeoutError, urllib.error.URLError, json.JSONDecodeError) as error:
         add_result("GitHub Pages deployment", "failed", f"GitHub API error: {error}")
         return
+
+    try:
+        write_dashboard_runs(runs)
+    except OSError as error:
+        add_result("Dashboard workflow cache", "failed", f"Could not write cache: {error}")
 
     pages_run = next(
         (run for run in runs if "pages-build-deployment" in run.get("path", "")),

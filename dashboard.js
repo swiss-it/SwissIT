@@ -19,7 +19,7 @@
         { path: "logo-white.png", type: "image/png" }
     ];
     const botpressConfigUrl = "https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/5758223f-2d2c-4355-9910-04717bbd2558/config";
-    const githubRunsUrl = "https://api.github.com/repos/swiss-it/SwissIT/actions/runs?per_page=100&exclude_pull_requests=true";
+    const dashboardRunsUrl = "https://raw.githubusercontent.com/swiss-it/SwissIT/master/dashboard-runs.json";
     const refreshButton = document.getElementById("refresh-checks");
     const checkedAt = document.getElementById("checked-at");
     const apiForm = document.getElementById("api-form");
@@ -338,26 +338,9 @@
 
     async function checkGitHubActions() {
         try {
-            const response = await request(githubRunsUrl, {
-                headers: {
-                    Accept: "application/vnd.github+json",
-                    "X-GitHub-Api-Version": "2022-11-28"
-                },
-                cache: "no-store"
-            });
+            const response = await request(dashboardRunsUrl, { cache: "no-store" });
             if (!response.ok) {
-                if (response.status === 403 && response.headers.get("X-RateLimit-Remaining") === "0") {
-                    const resetHeader = response.headers.get("X-RateLimit-Reset");
-                    const resetAt = resetHeader ? Number(resetHeader) : NaN;
-                    const resetMessage = Number.isFinite(resetAt)
-                        ? ` Réessayez après ${new Intl.DateTimeFormat("fr-CH", {
-                            dateStyle: "short",
-                            timeStyle: "short"
-                        }).format(new Date(resetAt * 1000))}.`
-                        : "";
-                    throw new Error(`Quota de requêtes GitHub atteint.${resetMessage}`);
-                }
-                throw new Error(`GitHub a répondu HTTP ${response.status}`);
+                throw new Error(`Le cache des workflows a répondu HTTP ${response.status}`);
             }
 
             const { workflow_runs: runs } = await response.json();
@@ -379,7 +362,7 @@
             setWorkflowStatus("status-deployment", "deployment-report", deploymentRun);
             renderWorkflowMetrics(monitorRuns, deploymentRuns);
         } catch (error) {
-            const detail = error instanceof Error ? error.message : "API GitHub inaccessible";
+            const detail = error instanceof Error ? error.message : "Cache des workflows inaccessible";
             setStatus("status-monitor", "warning", "Non vérifiable", detail);
             setStatus("status-deployment", "warning", "Non vérifiable", detail);
         }

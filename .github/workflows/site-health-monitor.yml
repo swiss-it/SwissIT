@@ -10,7 +10,7 @@ on:
 
 permissions:
   actions: read
-  contents: read
+  contents: write
 
 concurrency:
   group: swissit-site-monitor
@@ -58,6 +58,28 @@ jobs:
           MONITOR_STATE_DIR: ${{ runner.temp }}/swissit-monitor-state
           WEB3FORMS_ACCESS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY }}
         run: python scripts/monitor_site.py
+
+      - name: Publish dashboard workflow cache
+        if: always()
+        run: |
+          last_published="$(git log -1 --format=%ct -- dashboard-runs.json)"
+          now="$(date +%s)"
+          if git show HEAD:dashboard-runs.json | grep -q '"updated_at": null'; then
+            last_published=""
+          fi
+          if [ -n "$last_published" ] && [ "$((now - last_published))" -lt 3600 ]; then
+            echo "Dashboard workflow cache was published less than one hour ago."
+            exit 0
+          fi
+          if git diff --quiet -- dashboard-runs.json; then
+            echo "Dashboard workflow cache has no changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dashboard-runs.json
+          git commit -m "Update dashboard workflow cache"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Save alert state
         if: always()
