@@ -354,7 +354,12 @@
                 throw new Error(`Le cache des workflows a répondu HTTP ${response.status}`);
             }
 
-            const { updated_at: cacheUpdatedAt, workflow_runs: runs } = await response.json();
+            const {
+                updated_at: cacheUpdatedAt,
+                workflow_runs: runs,
+                web3forms: web3formsCheck
+            } = await response.json();
+            setWeb3FormsStatus(web3formsCheck, cacheUpdatedAt);
             const latestFirst = (left, right) =>
                 Date.parse(right.run_started_at || right.created_at) - Date.parse(left.run_started_at || left.created_at);
             const monitorRuns = runs
@@ -374,8 +379,44 @@
             renderWorkflowMetrics(monitorRuns, deploymentRuns, recentMonitorRuns, cacheUpdatedAt);
         } catch (error) {
             const detail = error instanceof Error ? error.message : "Cache des workflows inaccessible";
+            setWeb3FormsStatus(null, null);
             setStatus("status-monitor", "warning", "Non vérifiable", detail);
             setStatus("status-deployment", "warning", "Non vérifiable", detail);
+        }
+    }
+
+    function setWeb3FormsStatus(check, cacheUpdatedAt) {
+        const latency = document.getElementById("web3forms-latency");
+        if (!check) {
+            latency.textContent = "—";
+            setStatus("status-web3forms", "warning", "Non vérifiable", "Aucune mesure disponible dans le cache");
+            return;
+        }
+
+        if (Number.isFinite(check.duration_ms)) {
+            setServiceLatency("web3forms-latency", check.duration_ms);
+        } else {
+            latency.textContent = "—";
+        }
+
+        const checkedAt = Date.parse(cacheUpdatedAt || "");
+        const checkedAtLabel = Number.isFinite(checkedAt)
+            ? new Intl.DateTimeFormat("fr-CH", { dateStyle: "medium", timeStyle: "short" })
+                .format(new Date(checkedAt))
+            : "";
+        if (Number.isFinite(checkedAt) && Date.now() - checkedAt > 25 * 60 * 1000) {
+            setStatus(
+                "status-web3forms",
+                "warning",
+                "Mesure périmée",
+                `Dernier contrôle · ${checkedAtLabel} · ${check.detail}`
+            );
+        } else if (check.status === "ok") {
+            setStatus("status-web3forms", "online", "Hôte accessible", check.detail);
+        } else if (check.status === "warning") {
+            setStatus("status-web3forms", "warning", "À vérifier", check.detail);
+        } else {
+            setStatus("status-web3forms", "offline", "Hôte inaccessible", check.detail);
         }
     }
 
@@ -614,16 +655,6 @@
         );
     }
 
-    function checkWeb3Forms() {
-        setServiceLatency("web3forms-latency", NaN);
-        setStatus(
-            "status-web3forms",
-            "warning",
-            "Non vérifiable",
-            "Aucune requête n’est envoyée pour tester le formulaire"
-        );
-    }
-
     async function checkBotpress() {
         const startedAt = performance.now();
         try {
@@ -645,7 +676,7 @@
         refreshButton.disabled = true;
         refreshButton.setAttribute("aria-busy", "true");
         checkedAt.textContent = "Vérification en cours…";
-        await Promise.all([checkSite(), checkWeb3Forms(), checkBotpress(), checkGitHubActions()]);
+        await Promise.all([checkSite(), checkBotpress(), checkGitHubActions()]);
         checkedAt.textContent = `Dernier contrôle · ${new Intl.DateTimeFormat("fr-CH", {
             dateStyle: "medium",
             timeStyle: "short"

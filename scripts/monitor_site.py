@@ -82,8 +82,11 @@ class LinkCollector(HTMLParser):
             self.links.append(value)
 
 
-def add_result(name, status, detail):
-    results.append({"name": name, "status": status, "detail": str(detail)})
+def add_result(name, status, detail, duration_ms=None):
+    result = {"name": name, "status": status, "detail": str(detail)}
+    if duration_ms is not None:
+        result["duration_ms"] = round(duration_ms)
+    results.append(result)
 
 
 def fetch(url, timeout=15, headers=None):
@@ -99,15 +102,19 @@ def fetch(url, timeout=15, headers=None):
         return error.code, error.read(), (time.monotonic() - started) * 1000
 
 
-def report_http(name, url, allowed_statuses):
+def report_http(name, url, allowed_statuses, include_duration=False):
     try:
         status, body, duration_ms = fetch(url)
+        reported_duration = duration_ms if include_duration else None
         if status not in allowed_statuses:
-            add_result(name, "failed", f"HTTP {status}")
+            result_status, detail = "failed", f"HTTP {status}"
         elif duration_ms >= SLOW_RESPONSE_MS:
-            add_result(name, "warning", f"HTTP {status}, {round(duration_ms)} ms")
+            result_status = "warning"
+            detail = f"HTTP {status}, {round(duration_ms)} ms"
         else:
-            add_result(name, "ok", f"HTTP {status}, {round(duration_ms)} ms")
+            result_status = "ok"
+            detail = f"HTTP {status}, {round(duration_ms)} ms"
+        add_result(name, result_status, detail, reported_duration)
         return status, body, duration_ms
     except (OSError, TimeoutError, urllib.error.URLError) as error:
         add_result(name, "failed", f"Network error: {error}")
@@ -164,7 +171,12 @@ def check_internal_links():
 
 
 def check_services():
-    report_http("Web3Forms host", WEB3FORMS_HOST, {200, 400, 403, 405})
+    report_http(
+        "Web3Forms host",
+        WEB3FORMS_HOST,
+        {200, 400, 403, 405},
+        include_duration=True,
+    )
     status, body, duration = report_http("Botpress config", BOTPRESS_CONFIG, {200})
     if status == 200:
         try:
@@ -222,6 +234,18 @@ def write_dashboard_runs(runs):
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "workflow_runs": public_runs,
+        "web3forms": next(
+            (
+                {
+                    "status": result["status"],
+                    "detail": result["detail"],
+                    "duration_ms": result.get("duration_ms"),
+                }
+                for result in results
+                if result["name"] == "Web3Forms host"
+            ),
+            None,
+        ),
     }
     DASHBOARD_RUNS_PATH.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
