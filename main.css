@@ -1038,6 +1038,10 @@ select:focus {
     font-weight: 700;
 }
 
+.social-media-link-instagram {
+    background: #E1306C;
+}
+
 .social-media-link:hover {
     background: #166FE5;
     color: white;
