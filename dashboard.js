@@ -19,7 +19,6 @@
         { path: "logo-white.png", type: "image/png" }
     ];
     const botpressConfigUrl = "https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/5758223f-2d2c-4355-9910-04717bbd2558/config";
-    const web3formsHostUrl = "https://api.web3forms.com/";
     const githubRunsUrl = "https://api.github.com/repos/swiss-it/SwissIT/actions/runs?per_page=100&exclude_pull_requests=true";
     const refreshButton = document.getElementById("refresh-checks");
     const checkedAt = document.getElementById("checked-at");
@@ -347,6 +346,17 @@
                 cache: "no-store"
             });
             if (!response.ok) {
+                if (response.status === 403 && response.headers.get("X-RateLimit-Remaining") === "0") {
+                    const resetHeader = response.headers.get("X-RateLimit-Reset");
+                    const resetAt = resetHeader ? Number(resetHeader) : NaN;
+                    const resetMessage = Number.isFinite(resetAt)
+                        ? ` Réessayez après ${new Intl.DateTimeFormat("fr-CH", {
+                            dateStyle: "short",
+                            timeStyle: "short"
+                        }).format(new Date(resetAt * 1000))}.`
+                        : "";
+                    throw new Error(`Quota de requêtes GitHub atteint.${resetMessage}`);
+                }
                 throw new Error(`GitHub a répondu HTTP ${response.status}`);
             }
 
@@ -592,23 +602,14 @@
         );
     }
 
-    async function checkWeb3Forms() {
-        const startedAt = performance.now();
-        try {
-            const response = await request(web3formsHostUrl, {
-                method: "GET",
-                mode: "no-cors",
-                cache: "no-store"
-            });
-            setServiceLatency("web3forms-latency", performance.now() - startedAt);
-            const detail = response.type === "opaque"
-                ? "Hôte accessible · CORS masque le statut précis"
-                : `Réponse HTTP ${response.status} · aucun formulaire envoyé`;
-            setStatus("status-web3forms", "online", "Hôte accessible", detail);
-        } catch {
-            setServiceLatency("web3forms-latency", NaN);
-            setStatus("status-web3forms", "warning", "Non vérifiable", "Échec de la requête depuis ce navigateur");
-        }
+    function checkWeb3Forms() {
+        setServiceLatency("web3forms-latency", NaN);
+        setStatus(
+            "status-web3forms",
+            "warning",
+            "Non vérifiable",
+            "Aucune requête n’est envoyée pour tester le formulaire"
+        );
     }
 
     async function checkBotpress() {
