@@ -32,6 +32,7 @@ BOTPRESS_CONFIG = (
     "https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/"
     "5758223f-2d2c-4355-9910-04717bbd2558/config"
 )
+WEB3FORMS_HOST = "https://api.web3forms.com/"
 WEB3FORMS_SUBMIT = "https://api.web3forms.com/submit"
 GITHUB_RUNS = (
     "https://api.github.com/repos/swiss-it/SwissIT/actions/runs"
@@ -152,7 +153,7 @@ def check_internal_links():
 
 
 def check_services():
-    report_http("Web3Forms endpoint", WEB3FORMS_SUBMIT, {200, 400, 403, 405})
+    report_http("Web3Forms host", WEB3FORMS_HOST, {200, 400, 403, 405})
     status, body, duration = report_http("Botpress config", BOTPRESS_CONFIG, {200})
     if status == 200:
         try:

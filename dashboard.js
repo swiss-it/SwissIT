@@ -19,7 +19,7 @@
         { path: "logo-white.png", type: "image/png" }
     ];
     const botpressConfigUrl = "https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/5758223f-2d2c-4355-9910-04717bbd2558/config";
-    const web3formsUrl = "https://api.web3forms.com/submit";
+    const web3formsHostUrl = "https://api.web3forms.com/";
     const githubRunsUrl = "https://api.github.com/repos/swiss-it/SwissIT/actions/runs?per_page=100&exclude_pull_requests=true";
     const refreshButton = document.getElementById("refresh-checks");
     const checkedAt = document.getElementById("checked-at");
@@ -595,7 +595,7 @@
     async function checkWeb3Forms() {
         const startedAt = performance.now();
         try {
-            const response = await request(web3formsUrl, {
+            const response = await request(web3formsHostUrl, {
                 method: "GET",
                 mode: "no-cors",
                 cache: "no-store"

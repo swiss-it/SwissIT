@@ -1039,7 +1039,14 @@ select:focus {
 }
 
 .social-media-link-instagram {
-    background: #E1306C;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: #e2306b;
+    border-radius: var(--radius-sm);
+    color: white;
+    font-weight: 700;
 }
 
 .social-media-link:hover {
