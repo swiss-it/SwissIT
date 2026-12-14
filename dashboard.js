@@ -19,7 +19,7 @@
         { path: "logo-white.png", type: "image/png" }
     ];
     const botpressConfigUrl = "https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/5758223f-2d2c-4355-9910-04717bbd2558/config";
-    const dashboardRunsUrl = "https://raw.githubusercontent.com/swiss-it/SwissIT/master/dashboard-runs.json";
+    const dashboardRunsUrl = "https://raw.githubusercontent.com/swiss-it/SwissIT/dashboard-data/dashboard-runs.json";
     const workflowCacheStaleAfterMs = 5 * 60 * 1000;
     const refreshButton = document.getElementById("refresh-checks");
     const checkedAt = document.getElementById("checked-at");

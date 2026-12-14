@@ -62,24 +62,24 @@ jobs:
       - name: Publish dashboard workflow cache
         if: always()
         run: |
-          last_published="$(git log -1 --format=%ct -- dashboard-runs.json)"
-          now="$(date +%s)"
-          if git show HEAD:dashboard-runs.json | grep -q '"updated_at": null'; then
-            last_published=""
+          cache_dir="${RUNNER_TEMP}/dashboard-cache"
+          remote_cache_ref="$(git ls-remote origin refs/heads/dashboard-data)"
+          if [ -n "$remote_cache_ref" ]; then
+            git fetch origin refs/heads/dashboard-data:refs/remotes/origin/dashboard-data
+            git worktree add -B dashboard-data "$cache_dir" origin/dashboard-data
+          else
+            git worktree add --orphan -b dashboard-data "$cache_dir"
           fi
-          if [ -n "$last_published" ] && [ "$((now - last_published))" -lt 3600 ]; then
-            echo "Dashboard workflow cache was published less than one hour ago."
-            exit 0
-          fi
-          if git diff --quiet -- dashboard-runs.json; then
+          cp dashboard-runs.json "$cache_dir/dashboard-runs.json"
+          git -C "$cache_dir" add dashboard-runs.json
+          if git -C "$cache_dir" diff --cached --quiet; then
             echo "Dashboard workflow cache has no changes."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dashboard-runs.json
-          git commit -m "Update dashboard workflow cache"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git -C "$cache_dir" config user.name "github-actions[bot]"
+          git -C "$cache_dir" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$cache_dir" commit -m "Update dashboard workflow cache"
+          git -C "$cache_dir" push origin HEAD:refs/heads/dashboard-data
 
       - name: Save alert state
         if: always()
