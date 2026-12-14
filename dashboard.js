@@ -446,14 +446,15 @@
         renderMonitorOutcomeChart(recentMonitorRuns, cacheUpdatedAt);
         renderDeploymentActivityChart(deploymentRuns);
         const latestMonitorRun = monitorRuns[0];
-        const latestMonitorTimestamp = Date.parse(
-            latestMonitorRun?.run_started_at || latestMonitorRun?.created_at || ""
-        );
+        const latestMonitorCheck = cacheUpdatedAt ||
+            latestMonitorRun?.run_started_at ||
+            latestMonitorRun?.created_at;
+        const latestMonitorTimestamp = Date.parse(latestMonitorCheck || "");
         const monitorAge = document.getElementById("monitor-last-run-age");
         const monitorAgeDetail = document.getElementById("monitor-last-run-detail");
         const monitorIsStale = Number.isFinite(latestMonitorTimestamp) &&
             Date.now() - latestMonitorTimestamp > 25 * 60 * 1000;
-        monitorAge.textContent = formatAge(latestMonitorRun?.run_started_at || latestMonitorRun?.created_at);
+        monitorAge.textContent = formatAge(latestMonitorCheck);
         monitorAge.classList.toggle("metric-alert", monitorIsStale);
         monitorAgeDetail.textContent = monitorIsStale
             ? "Retard · fréquence cible : 15 min"
