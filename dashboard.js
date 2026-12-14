@@ -20,6 +20,7 @@
     ];
     const botpressConfigUrl = "https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/5758223f-2d2c-4355-9910-04717bbd2558/config";
     const dashboardRunsUrl = "https://raw.githubusercontent.com/swiss-it/SwissIT/master/dashboard-runs.json";
+    const workflowCacheStaleAfterMs = 5 * 60 * 1000;
     const refreshButton = document.getElementById("refresh-checks");
     const checkedAt = document.getElementById("checked-at");
     const apiForm = document.getElementById("api-form");
@@ -304,7 +305,7 @@
             : "Échec";
     }
 
-    function setWorkflowStatus(cardId, linkId, run, staleAfterMinutes = null) {
+    function setWorkflowStatus(cardId, linkId, run, cacheUpdatedAt, staleAfterMinutes = null) {
         const link = document.getElementById(linkId);
         if (!run) {
             setStatus(cardId, "warning", "Aucune exécution", "Le workflow n’a pas encore été lancé");
@@ -320,6 +321,16 @@
         }).format(new Date(run.run_started_at));
 
         if (run.status !== "completed") {
+            const cacheTimestamp = Date.parse(cacheUpdatedAt || "");
+            if (Number.isFinite(cacheTimestamp) &&
+                Date.now() - cacheTimestamp > workflowCacheStaleAfterMs) {
+                const cacheTime = new Intl.DateTimeFormat("fr-CH", {
+                    dateStyle: "medium",
+                    timeStyle: "short"
+                }).format(new Date(cacheTimestamp));
+                setStatus(cardId, "warning", "État périmé", `En cours lors de la mise à jour du cache · ${cacheTime}`);
+                return;
+            }
             setStatus(cardId, "warning", "En cours", `Démarré le ${when}`);
         } else if (run.conclusion === "success") {
             const startedAt = Date.parse(run.run_started_at || run.created_at);
@@ -343,7 +354,7 @@
                 throw new Error(`Le cache des workflows a répondu HTTP ${response.status}`);
             }
 
-            const { workflow_runs: runs } = await response.json();
+            const { updated_at: cacheUpdatedAt, workflow_runs: runs } = await response.json();
             const latestFirst = (left, right) =>
                 Date.parse(right.run_started_at || right.created_at) - Date.parse(left.run_started_at || left.created_at);
             const monitorRuns = runs
@@ -358,9 +369,9 @@
                 .sort(latestFirst);
             const monitorRun = monitorRuns[0];
             const deploymentRun = deploymentRuns[0];
-            setWorkflowStatus("status-monitor", "monitor-report", monitorRun, 25);
-            setWorkflowStatus("status-deployment", "deployment-report", deploymentRun);
-            renderWorkflowMetrics(monitorRuns, deploymentRuns, recentMonitorRuns);
+            setWorkflowStatus("status-monitor", "monitor-report", monitorRun, cacheUpdatedAt, 25);
+            setWorkflowStatus("status-deployment", "deployment-report", deploymentRun, cacheUpdatedAt);
+            renderWorkflowMetrics(monitorRuns, deploymentRuns, recentMonitorRuns, cacheUpdatedAt);
         } catch (error) {
             const detail = error instanceof Error ? error.message : "Cache des workflows inaccessible";
             setStatus("status-monitor", "warning", "Non vérifiable", detail);
@@ -368,7 +379,7 @@
         }
     }
 
-    function renderWorkflowMetrics(monitorRuns, deploymentRuns, recentMonitorRuns) {
+    function renderWorkflowMetrics(monitorRuns, deploymentRuns, recentMonitorRuns, cacheUpdatedAt) {
         const formatRate = (runs) => {
             const completed = runs.filter((run) => run.status === "completed");
             if (completed.length === 0) {
@@ -391,7 +402,7 @@
         document.getElementById("deployment-success-rate").textContent = deploymentRate.rate;
         document.getElementById("deployment-success-detail").textContent =
             `${deploymentRate.count} déploiement(s) terminé(s)`;
-        renderMonitorOutcomeChart(recentMonitorRuns);
+        renderMonitorOutcomeChart(recentMonitorRuns, cacheUpdatedAt);
         renderDeploymentActivityChart(deploymentRuns);
         const latestMonitorRun = monitorRuns[0];
         const latestMonitorTimestamp = Date.parse(
@@ -417,14 +428,19 @@
             Date.parse(run.run_started_at || run.created_at) >= weekAgo
         ).length;
         document.getElementById("deployment-week-count").textContent = String(deploymentsThisWeek);
-        renderRunHistory(monitorRuns);
+        renderRunHistory(monitorRuns, cacheUpdatedAt);
     }
 
-    function renderMonitorOutcomeChart(runs) {
+    function renderMonitorOutcomeChart(runs, cacheUpdatedAt) {
         const completed = runs.filter((run) => run.status === "completed");
         const successful = completed.filter((run) => run.conclusion === "success").length;
         const unsuccessful = completed.length - successful;
-        const running = runs.length - completed.length;
+        const cacheTimestamp = Date.parse(cacheUpdatedAt || "");
+        const cachedStateIsStale = Number.isFinite(cacheTimestamp) &&
+            Date.now() - cacheTimestamp > workflowCacheStaleAfterMs;
+        const inProgress = runs.length - completed.length;
+        const running = cachedStateIsStale ? 0 : inProgress;
+        const stale = cachedStateIsStale ? inProgress : 0;
         const successRate = completed.length
             ? `${Math.round((successful / completed.length) * 100)}%`
             : "—";
@@ -433,11 +449,12 @@
             "monitor-outcome-legend",
             "monitor-outcome-rate",
             successRate,
-            `Résultats des ${runs.length} dernières exécutions : ${successful} réussie(s), ${unsuccessful} non réussie(s), ${running} en cours.`,
+            `Résultats des ${runs.length} dernières exécutions : ${successful} réussie(s), ${unsuccessful} non réussie(s), ${running} en cours, ${stale} état(s) périmé(s).`,
             [
                 { label: "Réussies", value: successful, color: "var(--green)" },
                 { label: "Non réussies", value: unsuccessful, color: "var(--red)" },
-                { label: "En cours", value: running, color: "var(--amber)" }
+                { label: "En cours", value: running, color: "var(--amber)" },
+                { label: "État périmé", value: stale, color: "#98A2B3" }
             ]
         );
     }
@@ -528,7 +545,7 @@
         return `${Math.floor(seconds / 60)} min ${seconds % 60} s`;
     }
 
-    function renderRunHistory(runs) {
+    function renderRunHistory(runs, cacheUpdatedAt) {
         const history = document.getElementById("monitor-run-history");
         const bars = document.getElementById("monitor-run-bars");
         const labels = document.getElementById("monitor-run-labels");
@@ -544,21 +561,32 @@
             return;
         }
 
+        const cacheTimestamp = Date.parse(cacheUpdatedAt || "");
+        const cachedStateIsStale = Number.isFinite(cacheTimestamp) &&
+            Date.now() - cacheTimestamp > workflowCacheStaleAfterMs;
         const getDuration = (run) => {
             const start = Date.parse(run.run_started_at || run.created_at);
-            const end = run.status === "completed" ? Date.parse(run.updated_at) : Date.now();
+            const end = run.status === "completed"
+                ? Date.parse(run.updated_at)
+                : Number.isFinite(cacheTimestamp)
+                    ? Math.min(Date.now(), cacheTimestamp)
+                    : Date.now();
             return Math.max(1, end - start);
         };
         const maximumDuration = Math.max(...runs.map(getDuration));
         const formatDate = new Intl.DateTimeFormat("fr-CH", { day: "numeric", month: "short" });
         const successes = runs.filter((run) => run.conclusion === "success").length;
+        const staleRuns = cachedStateIsStale
+            ? runs.filter((run) => run.status !== "completed").length
+            : 0;
+        const runningRuns = runs.length - runs.filter((run) => run.status === "completed").length - staleRuns;
 
         for (const [index, run] of runs.entries()) {
             const startedAt = new Date(run.run_started_at || run.created_at);
             const bar = document.createElement("a");
             const durationMinutes = Math.round(getDuration(run) / 60000);
             const state = run.status !== "completed"
-                ? "running"
+                ? cachedStateIsStale ? "stale" : "running"
                 : run.conclusion === "success"
                     ? "success"
                     : "failure";
@@ -567,7 +595,8 @@
             bar.target = "_blank";
             bar.rel = "noopener";
             bar.style.height = `${Math.max(10, (getDuration(run) / maximumDuration) * 100)}%`;
-            const runLabel = `${formatDate.format(startedAt)} · ${run.conclusion || run.status} · ${durationMinutes} min`;
+            const stateLabel = state === "stale" ? "État périmé" : run.conclusion || run.status;
+            const runLabel = `${formatDate.format(startedAt)} · ${stateLabel} · ${durationMinutes} min`;
             bar.title = runLabel;
             bar.setAttribute("aria-label", `${runLabel}. Ouvrir le rapport GitHub.`);
             bars.append(bar);
@@ -581,7 +610,7 @@
 
         history.setAttribute(
             "aria-label",
-            `${runs.length} dernières exécutions. ${successes} réussie(s), ${runs.length - successes} non réussie(s).`
+            `${runs.length} dernières exécutions. ${successes} réussie(s), ${runs.length - successes} non réussie(s), ${runningRuns} en cours, ${staleRuns} état(s) périmé(s).`
         );
     }
 

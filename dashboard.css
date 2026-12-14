@@ -753,6 +753,11 @@ a {
     background: var(--amber);
 }
 
+.monitor-run-bar.stale,
+.legend-stale {
+    background: #98A2B3;
+}
+
 .monitor-run-labels {
     min-height: 17px;
     margin-top: 5px;
