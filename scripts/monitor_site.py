@@ -229,7 +229,7 @@ def write_dashboard_runs(runs):
     public_runs = [
         {field: run.get(field) for field in DASHBOARD_RUN_FIELDS}
         for run in runs
-        if isinstance(run, dict) and run.get("status") == "completed"
+        if isinstance(run, dict)
     ]
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),

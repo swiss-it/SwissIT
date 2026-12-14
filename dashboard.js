@@ -316,10 +316,11 @@
 
         link.href = run.html_url;
         link.hidden = false;
+        const startedAt = run.run_started_at || run.created_at;
         const when = new Intl.DateTimeFormat("fr-CH", {
             dateStyle: "medium",
             timeStyle: "short"
-        }).format(new Date(run.run_started_at));
+        }).format(new Date(startedAt));
 
         if (run.status !== "completed") {
             const cacheTimestamp = Date.parse(cacheUpdatedAt || "");
@@ -334,10 +335,10 @@
             }
             setStatus(cardId, "warning", "En cours", `Démarré le ${when}`);
         } else if (run.conclusion === "success") {
-            const startedAt = Date.parse(run.run_started_at || run.created_at);
+            const startedTimestamp = Date.parse(startedAt);
             const isStale = staleAfterMinutes !== null &&
-                Number.isFinite(startedAt) &&
-                Date.now() - startedAt > staleAfterMinutes * 60 * 1000;
+                Number.isFinite(startedTimestamp) &&
+                Date.now() - startedTimestamp > staleAfterMinutes * 60 * 1000;
             if (isStale) {
                 setStatus(cardId, "warning", "En retard", `Dernière exécution réussie le ${when} · cadence cible dépassée`);
             } else {
