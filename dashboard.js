@@ -21,6 +21,7 @@
     const botpressConfigUrl = "https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/5758223f-2d2c-4355-9910-04717bbd2558/config";
     const dashboardRunsUrl = "https://raw.githubusercontent.com/swiss-it/SwissIT/refs/heads/dashboard-data/dashboard-runs.json";
     const workflowCacheStaleAfterMs = 5 * 60 * 1000;
+    const monitorStaleAfterMinutes = 30;
     const refreshButton = document.getElementById("refresh-checks");
     const checkedAt = document.getElementById("checked-at");
     const apiForm = document.getElementById("api-form");
@@ -374,7 +375,7 @@
                 .sort(latestFirst);
             const monitorRun = monitorRuns[0];
             const deploymentRun = deploymentRuns[0];
-            setWorkflowStatus("status-monitor", "monitor-report", monitorRun, cacheUpdatedAt, 25);
+            setWorkflowStatus("status-monitor", "monitor-report", monitorRun, cacheUpdatedAt, monitorStaleAfterMinutes);
             setWorkflowStatus("status-deployment", "deployment-report", deploymentRun, cacheUpdatedAt);
             renderWorkflowMetrics(monitorRuns, deploymentRuns, recentMonitorRuns, cacheUpdatedAt);
         } catch (error) {
@@ -404,7 +405,7 @@
             ? new Intl.DateTimeFormat("fr-CH", { dateStyle: "medium", timeStyle: "short" })
                 .format(new Date(checkedAt))
             : "";
-        if (Number.isFinite(checkedAt) && Date.now() - checkedAt > 25 * 60 * 1000) {
+        if (Number.isFinite(checkedAt) && Date.now() - checkedAt > monitorStaleAfterMinutes * 60 * 1000) {
             setStatus(
                 "status-web3forms",
                 "warning",
@@ -453,11 +454,11 @@
         const monitorAge = document.getElementById("monitor-last-run-age");
         const monitorAgeDetail = document.getElementById("monitor-last-run-detail");
         const monitorIsStale = Number.isFinite(latestMonitorTimestamp) &&
-            Date.now() - latestMonitorTimestamp > 25 * 60 * 1000;
+            Date.now() - latestMonitorTimestamp > monitorStaleAfterMinutes * 60 * 1000;
         monitorAge.textContent = formatAge(latestMonitorCheck);
         monitorAge.classList.toggle("metric-alert", monitorIsStale);
         monitorAgeDetail.textContent = monitorIsStale
-            ? "Retard · fréquence cible : 15 min"
+            ? `Retard · fréquence cible : 15 min · tolérance : ${monitorStaleAfterMinutes - 15} min`
             : "Fréquence cible : toutes les 15 min";
         document.getElementById("monitor-average-duration").textContent =
             averageRunDuration(recentMonitorRuns);
