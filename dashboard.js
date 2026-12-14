@@ -351,8 +351,8 @@
                     run.path?.endsWith("/site-health-monitor.yml") ||
                     run.path?.endsWith("/continuous-site-monitor.yml")
                 )
-                .sort(latestFirst)
-                .slice(0, 30);
+                .sort(latestFirst);
+            const recentMonitorRuns = monitorRuns.slice(0, 30);
             const deploymentRuns = runs
                 .filter((run) => run.path?.includes("pages-build-deployment"))
                 .sort(latestFirst);
@@ -360,7 +360,7 @@
             const deploymentRun = deploymentRuns[0];
             setWorkflowStatus("status-monitor", "monitor-report", monitorRun, 25);
             setWorkflowStatus("status-deployment", "deployment-report", deploymentRun);
-            renderWorkflowMetrics(monitorRuns, deploymentRuns);
+            renderWorkflowMetrics(monitorRuns, deploymentRuns, recentMonitorRuns);
         } catch (error) {
             const detail = error instanceof Error ? error.message : "Cache des workflows inaccessible";
             setStatus("status-monitor", "warning", "Non vérifiable", detail);
@@ -368,7 +368,7 @@
         }
     }
 
-    function renderWorkflowMetrics(monitorRuns, deploymentRuns) {
+    function renderWorkflowMetrics(monitorRuns, deploymentRuns, recentMonitorRuns) {
         const formatRate = (runs) => {
             const completed = runs.filter((run) => run.status === "completed");
             if (completed.length === 0) {
@@ -377,10 +377,10 @@
             const passed = completed.filter((run) => run.conclusion === "success").length;
             return { rate: `${Math.round((passed / completed.length) * 100)}%`, count: completed.length };
         };
-        const monitorRate = formatRate(monitorRuns);
+        const monitorRate = formatRate(recentMonitorRuns);
         const recentDeploymentRuns = deploymentRuns.slice(0, 30);
         const deploymentRate = formatRate(recentDeploymentRuns);
-        const failedRuns = monitorRuns.filter(
+        const failedRuns = recentMonitorRuns.filter(
             (run) => run.status === "completed" && run.conclusion !== "success"
         ).length;
 
@@ -391,7 +391,7 @@
         document.getElementById("deployment-success-rate").textContent = deploymentRate.rate;
         document.getElementById("deployment-success-detail").textContent =
             `${deploymentRate.count} déploiement(s) terminé(s)`;
-        renderMonitorOutcomeChart(monitorRuns);
+        renderMonitorOutcomeChart(recentMonitorRuns);
         renderDeploymentActivityChart(deploymentRuns);
         const latestMonitorRun = monitorRuns[0];
         const latestMonitorTimestamp = Date.parse(
@@ -407,7 +407,7 @@
             ? "Retard · fréquence cible : 15 min"
             : "Fréquence cible : toutes les 15 min";
         document.getElementById("monitor-average-duration").textContent =
-            averageRunDuration(monitorRuns);
+            averageRunDuration(recentMonitorRuns);
         document.getElementById("deployment-last-age").textContent =
             formatAge(deploymentRuns[0]?.run_started_at || deploymentRuns[0]?.created_at);
         document.getElementById("deployment-average-duration").textContent =
