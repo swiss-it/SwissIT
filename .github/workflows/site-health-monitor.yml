@@ -61,6 +61,46 @@ jobs:
           WEB3FORMS_ACCESS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY }}
         run: python scripts/monitor_site.py
 
+      - name: Finalize dashboard workflow status
+        if: always()
+        env:
+          MONITOR_OUTCOME: ${{ steps.monitor.outcome }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          cache_path = Path("dashboard-runs.json")
+          payload = json.loads(cache_path.read_text(encoding="utf-8"))
+          run_url = (
+              f"https://github.com/{os.environ['GITHUB_REPOSITORY']}"
+              f"/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+          )
+          run = next(
+              (
+                  item for item in payload["workflow_runs"]
+                  if item.get("html_url") == run_url
+              ),
+              None,
+          )
+          if run is None:
+              raise RuntimeError(f"Current workflow run missing from dashboard cache: {run_url}")
+
+          updated_at = datetime.now(timezone.utc).isoformat()
+          run["status"] = "completed"
+          run["conclusion"] = (
+              "success" if os.environ["MONITOR_OUTCOME"] == "success" else "failure"
+          )
+          run["updated_at"] = updated_at
+          payload["updated_at"] = updated_at
+          cache_path.write_text(
+              json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          PY
+
       - name: Publish dashboard workflow cache
         if: always()
         run: |
