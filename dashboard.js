@@ -351,7 +351,8 @@
 
     async function checkGitHubActions() {
         try {
-            const response = await request(dashboardRunsUrl, { cache: "no-store" });
+            const liveDashboardRunsUrl = `${dashboardRunsUrl}?v=${Date.now()}`;
+            const response = await request(liveDashboardRunsUrl, { cache: "no-store" });
             if (!response.ok) {
                 throw new Error(`Le cache des workflows a répondu HTTP ${response.status}`);
             }
