@@ -9,7 +9,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -45,10 +45,8 @@ DASHBOARD_RUN_FIELDS = (
     "updated_at",
     "html_url",
 )
-GITHUB_RUNS = (
-    "https://api.github.com/repos/swiss-it/SwissIT/actions/runs"
-    "?per_page=100&exclude_pull_requests=true"
-)
+GITHUB_ACTIONS_API = "https://api.github.com/repos/swiss-it/SwissIT/actions"
+GITHUB_WORKFLOWS = f"{GITHUB_ACTIONS_API}/workflows?per_page=100"
 HOSTS = (
     "swiss-it.github.io",
     "api.web3forms.com",
@@ -59,6 +57,9 @@ HOSTS = (
 SLOW_RESPONSE_MS = 5000
 TLS_WARNING_DAYS = 21
 PAGES_DEPLOYMENT_STALE_AFTER_MINUTES = 10
+DASHBOARD_DEPLOYMENT_HISTORY_DAYS = 7
+DASHBOARD_DEPLOYMENT_HISTORY_LIMIT = 30
+GITHUB_RUNS_PER_PAGE = 100
 USER_AGENT = "SwissIT-Monitor/1.0"
 
 results = []
@@ -253,26 +254,100 @@ def write_dashboard_runs(runs):
     )
 
 
+def fetch_workflow_runs(workflow_id, headers, *, max_pages=None, minimum_history_days=None):
+    runs = []
+    cutoff = (
+        datetime.now(timezone.utc) - timedelta(days=minimum_history_days)
+        if minimum_history_days is not None
+        else None
+    )
+    page = 1
+    while max_pages is None or page <= max_pages:
+        query = urllib.parse.urlencode({
+            "per_page": GITHUB_RUNS_PER_PAGE,
+            "exclude_pull_requests": "true",
+            "page": page,
+        })
+        url = f"{GITHUB_ACTIONS_API}/workflows/{workflow_id}/runs?{query}"
+        status, body, _ = fetch(url, headers=headers)
+        if status != 200:
+            raise RuntimeError(f"GitHub Actions API HTTP {status}")
+        page_runs = json.loads(body).get("workflow_runs", [])
+        if not isinstance(page_runs, list):
+            raise ValueError("GitHub Actions API returned an invalid workflow run list")
+        runs.extend(run for run in page_runs if isinstance(run, dict))
+        if len(page_runs) < GITHUB_RUNS_PER_PAGE:
+            break
+        if cutoff is not None and len(runs) >= DASHBOARD_DEPLOYMENT_HISTORY_LIMIT:
+            oldest_value = page_runs[-1].get("run_started_at") or page_runs[-1].get("created_at")
+            try:
+                oldest = datetime.fromisoformat(oldest_value.replace("Z", "+00:00"))
+            except (AttributeError, ValueError):
+                oldest = None
+            if oldest is not None and oldest.tzinfo is not None and oldest < cutoff:
+                break
+        page += 1
+    return runs
+
+
 def check_github_actions():
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         add_result("GitHub Actions", "warning", "GITHUB_TOKEN is not available")
         return
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {token}",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
     try:
-        status, body, _ = fetch(
-            GITHUB_RUNS,
-            headers={
-                "Accept": "application/vnd.github+json",
-                "Authorization": f"Bearer {token}",
-                "X-GitHub-Api-Version": "2022-11-28",
-            },
-        )
+        status, body, _ = fetch(GITHUB_WORKFLOWS, headers=headers)
         if status != 200:
-            add_result("GitHub Pages deployment", "failed", f"GitHub API HTTP {status}")
+            add_result("GitHub Actions", "failed", f"GitHub API HTTP {status}")
             return
-        runs = json.loads(body).get("workflow_runs", [])
-    except (OSError, TimeoutError, urllib.error.URLError, json.JSONDecodeError) as error:
-        add_result("GitHub Pages deployment", "failed", f"GitHub API error: {error}")
+        workflows = json.loads(body).get("workflows", [])
+        if not isinstance(workflows, list):
+            raise ValueError("GitHub Actions API returned an invalid workflow list")
+        monitor_workflow = next(
+            (
+                workflow for workflow in workflows
+                if isinstance(workflow, dict)
+                and isinstance(workflow.get("path"), str)
+                and workflow["path"].endswith(("/site-health-monitor.yml", "/continuous-site-monitor.yml"))
+            ),
+            None,
+        )
+        pages_workflow = next(
+            (
+                workflow for workflow in workflows
+                if isinstance(workflow, dict)
+                and isinstance(workflow.get("path"), str)
+                and "pages-build-deployment" in workflow["path"]
+            ),
+            None,
+        )
+        runs = []
+        if monitor_workflow:
+            runs.extend(fetch_workflow_runs(monitor_workflow["id"], headers, max_pages=1))
+        if pages_workflow:
+            runs.extend(fetch_workflow_runs(
+                pages_workflow["id"],
+                headers,
+                minimum_history_days=DASHBOARD_DEPLOYMENT_HISTORY_DAYS,
+            ))
+        unique_runs = {run.get("id", (run.get("path"), run.get("created_at"))): run for run in runs}
+        runs = list(unique_runs.values())
+    except (
+        OSError,
+        TimeoutError,
+        urllib.error.URLError,
+        json.JSONDecodeError,
+        KeyError,
+        TypeError,
+        ValueError,
+        RuntimeError,
+    ) as error:
+        add_result("GitHub Actions", "failed", f"GitHub Actions API error: {error}")
         return
 
     try:
