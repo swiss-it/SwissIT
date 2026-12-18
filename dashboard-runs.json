@@ -1,13 +1,31 @@
 {
-  "updated_at": "2026-12-18T17:33:59.083679+00:00",
+  "updated_at": "2026-12-18T17:37:07.452937+00:00",
   "workflow_runs": [
+    {
+      "path": ".github/workflows/site-health-monitor.yml",
+      "status": "pending",
+      "conclusion": null,
+      "run_started_at": "2026-12-18T17:36:29Z",
+      "created_at": "2026-12-18T17:36:29Z",
+      "updated_at": "2026-12-18T17:36:30Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/50351226197"
+    },
+    {
+      "path": ".github/workflows/site-health-monitor.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-18T17:36:27Z",
+      "created_at": "2026-12-18T17:36:27Z",
+      "updated_at": "2026-12-18T17:37:07.452937+00:00",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/50351219579"
+    },
     {
       "path": ".github/workflows/site-health-monitor.yml",
       "status": "completed",
       "conclusion": "success",
       "run_started_at": "2026-12-18T17:33:02Z",
       "created_at": "2026-12-18T17:33:02Z",
-      "updated_at": "2026-12-18T17:33:59.083679+00:00",
+      "updated_at": "2026-12-18T17:34:07Z",
       "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/50350575000"
     },
     {
@@ -83,15 +101,6 @@
       "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/50311187304"
     },
     {
-      "path": "dynamic/pages/pages-build-deployment",
-      "status": "completed",
-      "conclusion": "success",
-      "run_started_at": "2026-12-18T14:04:08Z",
-      "created_at": "2026-12-18T14:04:08Z",
-      "updated_at": "2026-12-18T14:04:55Z",
-      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/50311185311"
-    },
-    {
       "path": ".github/workflows/site-health-monitor.yml",
       "status": "completed",
       "conclusion": "success",
@@ -99,15 +108,6 @@
       "created_at": "2026-12-18T14:03:02Z",
       "updated_at": "2026-12-18T14:03:51Z",
       "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/50310994129"
-    },
-    {
-      "path": "dynamic/pages/pages-build-deployment",
-      "status": "completed",
-      "conclusion": "success",
-      "run_started_at": "2026-12-18T13:56:10Z",
-      "created_at": "2026-12-18T13:56:10Z",
-      "updated_at": "2026-12-18T13:57:08Z",
-      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/50309799029"
     },
     {
       "path": ".github/workflows/site-health-monitor.yml",
@@ -900,11 +900,776 @@
       "created_at": "2026-12-16T15:58:42Z",
       "updated_at": "2026-12-16T15:59:37Z",
       "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49839761937"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "waiting",
+      "conclusion": null,
+      "run_started_at": "2026-12-18T17:36:25Z",
+      "created_at": "2026-12-18T17:36:25Z",
+      "updated_at": "2026-12-18T17:36:55Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/50351216737"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-18T14:04:08Z",
+      "created_at": "2026-12-18T14:04:08Z",
+      "updated_at": "2026-12-18T14:04:55Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/50311185311"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-18T13:56:10Z",
+      "created_at": "2026-12-18T13:56:10Z",
+      "updated_at": "2026-12-18T13:57:08Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/50309799029"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-16T10:03:07Z",
+      "created_at": "2026-12-16T10:03:07Z",
+      "updated_at": "2026-12-16T10:04:53Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49770524512"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-16T09:16:25Z",
+      "created_at": "2026-12-16T09:16:25Z",
+      "updated_at": "2026-12-16T09:17:08Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49761990979"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-16T09:13:11Z",
+      "created_at": "2026-12-16T09:13:11Z",
+      "updated_at": "2026-12-16T09:13:50Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49761386642"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-16T09:11:05Z",
+      "created_at": "2026-12-16T09:11:05Z",
+      "updated_at": "2026-12-16T09:11:40Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49760998416"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-14T17:51:07Z",
+      "created_at": "2026-12-14T17:51:07Z",
+      "updated_at": "2026-12-14T17:51:49Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49352851805"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-14T17:48:04Z",
+      "created_at": "2026-12-14T17:48:04Z",
+      "updated_at": "2026-12-14T17:48:42Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49352216652"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-14T16:54:43Z",
+      "created_at": "2026-12-14T16:54:43Z",
+      "updated_at": "2026-12-14T16:55:18Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49340893123"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-14T13:50:26Z",
+      "created_at": "2026-12-14T13:50:26Z",
+      "updated_at": "2026-12-14T13:51:02Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49301553154"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-14T12:20:57Z",
+      "created_at": "2026-12-14T12:20:57Z",
+      "updated_at": "2026-12-14T12:21:43Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49284926152"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-14T12:14:55Z",
+      "created_at": "2026-12-14T12:14:55Z",
+      "updated_at": "2026-12-14T12:15:34Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49283834169"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-14T12:12:32Z",
+      "created_at": "2026-12-14T12:12:32Z",
+      "updated_at": "2026-12-14T12:13:15Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49283408291"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-14T12:06:41Z",
+      "created_at": "2026-12-14T12:06:41Z",
+      "updated_at": "2026-12-14T12:07:21Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49282360669"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-14T11:59:47Z",
+      "created_at": "2026-12-14T11:59:47Z",
+      "updated_at": "2026-12-14T12:00:28Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49281141938"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-14T11:54:40Z",
+      "created_at": "2026-12-14T11:54:40Z",
+      "updated_at": "2026-12-14T11:55:15Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49280287930"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-14T11:53:55Z",
+      "created_at": "2026-12-14T11:53:55Z",
+      "updated_at": "2026-12-14T11:54:29Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49280158305"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-14T11:48:07Z",
+      "created_at": "2026-12-14T11:48:07Z",
+      "updated_at": "2026-12-14T11:48:46Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49279183266"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-14T11:43:29Z",
+      "created_at": "2026-12-14T11:43:29Z",
+      "updated_at": "2026-12-14T11:44:04Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49278390809"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-14T11:37:22Z",
+      "created_at": "2026-12-14T11:37:22Z",
+      "updated_at": "2026-12-14T11:38:05Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49277360244"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-14T11:12:35Z",
+      "created_at": "2026-12-14T11:12:35Z",
+      "updated_at": "2026-12-14T11:13:14Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49273024429"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-14T09:04:01Z",
+      "created_at": "2026-12-14T09:04:01Z",
+      "updated_at": "2026-12-14T09:04:38Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49250264035"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-13T15:01:02Z",
+      "created_at": "2026-12-13T15:01:02Z",
+      "updated_at": "2026-12-13T15:01:43Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/49124989833"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-12T16:21:51Z",
+      "created_at": "2026-12-12T16:21:51Z",
+      "updated_at": "2026-12-12T16:22:24Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48997054822"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-12T12:20:07Z",
+      "created_at": "2026-12-12T12:20:07Z",
+      "updated_at": "2026-12-12T12:20:45Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48973461089"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-12T12:07:12Z",
+      "created_at": "2026-12-12T12:07:12Z",
+      "updated_at": "2026-12-12T12:07:51Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48972280806"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-12T12:02:42Z",
+      "created_at": "2026-12-12T12:02:42Z",
+      "updated_at": "2026-12-12T12:03:17Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48971878119"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-12T11:23:48Z",
+      "created_at": "2026-12-12T11:23:48Z",
+      "updated_at": "2026-12-12T11:24:22Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48968349457"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-12T10:47:19Z",
+      "created_at": "2026-12-12T10:47:19Z",
+      "updated_at": "2026-12-12T10:47:57Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48965024896"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-12T10:44:49Z",
+      "created_at": "2026-12-12T10:44:49Z",
+      "updated_at": "2026-12-12T10:45:28Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48964794070"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-12T10:42:58Z",
+      "created_at": "2026-12-12T10:42:58Z",
+      "updated_at": "2026-12-12T10:43:41Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48964636227"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-12T10:24:47Z",
+      "created_at": "2026-12-12T10:24:47Z",
+      "updated_at": "2026-12-12T10:25:30Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48962991258"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T19:57:13Z",
+      "created_at": "2026-12-11T19:57:13Z",
+      "updated_at": "2026-12-11T19:57:55Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48863623701"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T19:27:08Z",
+      "created_at": "2026-12-11T19:27:08Z",
+      "updated_at": "2026-12-11T19:27:47Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48858317211"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T19:08:52Z",
+      "created_at": "2026-12-11T19:08:52Z",
+      "updated_at": "2026-12-11T19:09:28Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48855041022"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T19:04:35Z",
+      "created_at": "2026-12-11T19:04:35Z",
+      "updated_at": "2026-12-11T19:05:15Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48854261986"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T17:59:47Z",
+      "created_at": "2026-12-11T17:59:47Z",
+      "updated_at": "2026-12-11T18:00:24Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48842376892"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T17:56:39Z",
+      "created_at": "2026-12-11T17:56:39Z",
+      "updated_at": "2026-12-11T17:57:17Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48841821694"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T16:16:05Z",
+      "created_at": "2026-12-11T16:16:05Z",
+      "updated_at": "2026-12-11T16:16:43Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48822988646"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T16:13:48Z",
+      "created_at": "2026-12-11T16:13:48Z",
+      "updated_at": "2026-12-11T16:14:24Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48822551699"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T16:11:52Z",
+      "created_at": "2026-12-11T16:11:52Z",
+      "updated_at": "2026-12-11T16:12:39Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48822183580"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T16:10:35Z",
+      "created_at": "2026-12-11T16:10:35Z",
+      "updated_at": "2026-12-11T16:11:16Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48821940987"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T14:32:55Z",
+      "created_at": "2026-12-11T14:32:55Z",
+      "updated_at": "2026-12-11T14:33:32Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48803525763"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T13:57:38Z",
+      "created_at": "2026-12-11T13:57:38Z",
+      "updated_at": "2026-12-11T13:58:14Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48797246197"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T13:53:58Z",
+      "created_at": "2026-12-11T13:53:58Z",
+      "updated_at": "2026-12-11T13:54:41Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48796631783"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T13:41:29Z",
+      "created_at": "2026-12-11T13:41:29Z",
+      "updated_at": "2026-12-11T13:42:28Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48794517753"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T13:35:04Z",
+      "created_at": "2026-12-11T13:35:04Z",
+      "updated_at": "2026-12-11T13:35:43Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48793456426"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T13:30:20Z",
+      "created_at": "2026-12-11T13:30:20Z",
+      "updated_at": "2026-12-11T13:31:00Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48792662943"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T10:42:24Z",
+      "created_at": "2026-12-11T10:42:24Z",
+      "updated_at": "2026-12-11T10:43:02Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48766191890"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T10:40:52Z",
+      "created_at": "2026-12-11T10:40:52Z",
+      "updated_at": "2026-12-11T10:41:33Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48765948883"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-11T10:31:20Z",
+      "created_at": "2026-12-11T10:31:20Z",
+      "updated_at": "2026-12-11T10:31:59Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48764429530"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-10T17:12:37Z",
+      "created_at": "2026-12-10T17:12:37Z",
+      "updated_at": "2026-12-10T17:19:03Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48601466485"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_started_at": "2026-12-10T17:09:07Z",
+      "created_at": "2026-12-10T17:09:07Z",
+      "updated_at": "2026-12-10T17:17:36Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48601119650"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-10T13:10:11Z",
+      "created_at": "2026-12-10T13:10:11Z",
+      "updated_at": "2026-12-10T13:10:56Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48553290559"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-10T11:07:58Z",
+      "created_at": "2026-12-10T11:07:58Z",
+      "updated_at": "2026-12-10T11:08:33Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48532238991"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-10T09:36:50Z",
+      "created_at": "2026-12-10T09:36:50Z",
+      "updated_at": "2026-12-10T09:37:37Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48516337429"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-10T09:02:06Z",
+      "created_at": "2026-12-10T09:02:06Z",
+      "updated_at": "2026-12-10T09:02:41Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48510390554"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-10T08:52:10Z",
+      "created_at": "2026-12-10T08:52:10Z",
+      "updated_at": "2026-12-10T08:52:52Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48508741174"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T19:41:59Z",
+      "created_at": "2026-12-09T19:41:59Z",
+      "updated_at": "2026-12-09T19:42:40Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48388968721"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T19:37:27Z",
+      "created_at": "2026-12-09T19:37:27Z",
+      "updated_at": "2026-12-09T19:38:20Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48388085088"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T19:34:31Z",
+      "created_at": "2026-12-09T19:34:31Z",
+      "updated_at": "2026-12-09T19:35:09Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48387509838"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T19:28:36Z",
+      "created_at": "2026-12-09T19:28:36Z",
+      "updated_at": "2026-12-09T19:29:18Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48386326888"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T19:21:10Z",
+      "created_at": "2026-12-09T19:21:10Z",
+      "updated_at": "2026-12-09T19:21:53Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48384848335"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T19:09:02Z",
+      "created_at": "2026-12-09T19:09:02Z",
+      "updated_at": "2026-12-09T19:09:47Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48382404998"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T17:56:51Z",
+      "created_at": "2026-12-09T17:56:51Z",
+      "updated_at": "2026-12-09T17:57:30Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48367829847"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T17:52:06Z",
+      "created_at": "2026-12-09T17:52:06Z",
+      "updated_at": "2026-12-09T17:52:43Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48366867162"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T17:39:55Z",
+      "created_at": "2026-12-09T17:39:55Z",
+      "updated_at": "2026-12-09T17:40:33Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48364393131"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T17:36:49Z",
+      "created_at": "2026-12-09T17:36:49Z",
+      "updated_at": "2026-12-09T17:37:32Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48363765616"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T17:34:55Z",
+      "created_at": "2026-12-09T17:34:55Z",
+      "updated_at": "2026-12-09T17:35:34Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48363374495"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T17:33:37Z",
+      "created_at": "2026-12-09T17:33:37Z",
+      "updated_at": "2026-12-09T17:34:17Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48363108796"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T17:30:00Z",
+      "created_at": "2026-12-09T17:30:00Z",
+      "updated_at": "2026-12-09T17:30:41Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48362359462"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T17:11:09Z",
+      "created_at": "2026-12-09T17:11:09Z",
+      "updated_at": "2026-12-09T17:11:56Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48358471631"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T17:08:40Z",
+      "created_at": "2026-12-09T17:08:40Z",
+      "updated_at": "2026-12-09T17:09:17Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48357943967"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T16:42:23Z",
+      "created_at": "2026-12-09T16:42:23Z",
+      "updated_at": "2026-12-09T16:43:04Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48352419404"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T15:13:44Z",
+      "created_at": "2026-12-09T15:13:44Z",
+      "updated_at": "2026-12-09T15:14:23Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48333625990"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T10:46:55Z",
+      "created_at": "2026-12-09T10:46:55Z",
+      "updated_at": "2026-12-09T10:47:32Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48284653243"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T10:45:59Z",
+      "created_at": "2026-12-09T10:45:59Z",
+      "updated_at": "2026-12-09T10:46:35Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48284495515"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-09T10:40:10Z",
+      "created_at": "2026-12-09T10:40:10Z",
+      "updated_at": "2026-12-09T10:40:52Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48283490986"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-08T20:13:00Z",
+      "created_at": "2026-12-08T20:13:00Z",
+      "updated_at": "2026-12-08T20:13:42Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48151152984"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-08T20:10:15Z",
+      "created_at": "2026-12-08T20:10:15Z",
+      "updated_at": "2026-12-08T20:11:01Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48150619673"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_started_at": "2026-12-08T20:09:49Z",
+      "created_at": "2026-12-08T20:09:49Z",
+      "updated_at": "2026-12-08T20:10:20Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48150532326"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-08T20:02:24Z",
+      "created_at": "2026-12-08T20:02:24Z",
+      "updated_at": "2026-12-08T20:03:01Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48149092358"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-08T20:01:18Z",
+      "created_at": "2026-12-08T20:01:18Z",
+      "updated_at": "2026-12-08T20:01:59Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48148876771"
+    },
+    {
+      "path": "dynamic/pages/pages-build-deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-08T20:00:14Z",
+      "created_at": "2026-12-08T20:00:14Z",
+      "updated_at": "2026-12-08T20:00:54Z",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/48148658086"
     }
   ],
   "web3forms": {
     "status": "ok",
-    "detail": "HTTP 403, 219 ms",
-    "duration_ms": 219
+    "detail": "HTTP 403, 260 ms",
+    "duration_ms": 260
   }
 }
