@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-18T14:04:42.819385+00:00",
+  "updated_at": "2026-12-18T14:05:27.773304+00:00",
   "workflow_runs": [
     {
       "path": ".github/workflows/site-health-monitor.yml",
-      "status": "pending",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "run_started_at": "2026-12-18T14:04:11Z",
       "created_at": "2026-12-18T14:04:11Z",
-      "updated_at": "2026-12-18T14:04:13Z",
+      "updated_at": "2026-12-18T14:05:27.773304+00:00",
       "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/50311199500"
     },
     {
@@ -16,16 +16,16 @@
       "conclusion": "success",
       "run_started_at": "2026-12-18T14:04:08Z",
       "created_at": "2026-12-18T14:04:08Z",
-      "updated_at": "2026-12-18T14:04:42.819385+00:00",
+      "updated_at": "2026-12-18T14:04:47Z",
       "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/50311187304"
     },
     {
       "path": "dynamic/pages/pages-build-deployment",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "run_started_at": "2026-12-18T14:04:08Z",
       "created_at": "2026-12-18T14:04:08Z",
-      "updated_at": "2026-12-18T14:04:17Z",
+      "updated_at": "2026-12-18T14:04:55Z",
       "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/50311185311"
     },
     {
@@ -904,7 +904,7 @@
   ],
   "web3forms": {
     "status": "ok",
-    "detail": "HTTP 403, 86 ms",
-    "duration_ms": 86
+    "detail": "HTTP 403, 273 ms",
+    "duration_ms": 273
   }
 }
