@@ -482,6 +482,7 @@ def main():
     asyncio.run(check_browser())
 
     issues = [result for result in results if result["status"] != "ok"]
+    failures = [result for result in results if result["status"] == "failed"]
     health = "healthy" if not issues else "attention"
     state_dir = Path(os.environ.get(
         "MONITOR_STATE_DIR",
@@ -497,7 +498,7 @@ def main():
     if output_path:
         with open(output_path, "a", encoding="utf-8") as file:
             file.write(f"health={final_health}\n")
-    return 1 if email_issues else 0
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
