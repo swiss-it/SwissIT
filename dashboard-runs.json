@@ -1,13 +1,22 @@
 {
-  "updated_at": "2026-12-27T23:51:16.272570+00:00",
+  "updated_at": "2026-12-28T00:22:15.407332+00:00",
   "workflow_runs": [
+    {
+      "path": ".github/workflows/site-health-monitor.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-28T00:21:33Z",
+      "created_at": "2026-12-28T00:21:33Z",
+      "updated_at": "2026-12-28T00:22:15.407332+00:00",
+      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/52194293269"
+    },
     {
       "path": ".github/workflows/site-health-monitor.yml",
       "status": "completed",
       "conclusion": "success",
       "run_started_at": "2026-12-27T23:50:00Z",
       "created_at": "2026-12-27T23:50:00Z",
-      "updated_at": "2026-12-27T23:51:16.272570+00:00",
+      "updated_at": "2026-12-27T23:51:24Z",
       "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/52190589128"
     },
     {
@@ -893,15 +902,6 @@
       "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/51923492977"
     },
     {
-      "path": ".github/workflows/site-health-monitor.yml",
-      "status": "completed",
-      "conclusion": "success",
-      "run_started_at": "2026-12-26T07:54:52Z",
-      "created_at": "2026-12-26T07:54:52Z",
-      "updated_at": "2026-12-26T07:55:46Z",
-      "html_url": "https://github.com/swiss-it/SwissIT/actions/runs/51918299278"
-    },
-    {
       "path": "dynamic/pages/pages-build-deployment",
       "status": "completed",
       "conclusion": "success",
@@ -1669,7 +1669,7 @@
   ],
   "web3forms": {
     "status": "ok",
-    "detail": "HTTP 403, 114 ms",
-    "duration_ms": 114
+    "detail": "HTTP 403, 161 ms",
+    "duration_ms": 161
   }
 }
